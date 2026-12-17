@@ -48,16 +48,46 @@ function listing(){
 function item(p){
   return `<a class="row" href="${url(p)}"><time>${date(p)}</time><strong>${esc(p.title)}</strong><small>${esc(p.category)}</small>${icon('ChevronRight')}</a>`;
 }
+function linkAttrs(link){
+  if(/^https?:\/\//.test(link))return `href="${esc(link)}" target="_blank" rel="noopener noreferrer"`;
+  if(/^downloads\/[\w-]+\.(pptx|zip)$/.test(link))return `href="${esc(link)}" download`;
+  return '';
+}
+// 文章里的链接只引用 sources 中的键名，正文保持纯文本转义。
+function inline(text){
+  return esc(text).replace(/\[([^\]]+)\]\((\w+)\)/g,(_,label,key)=>{
+    const attrs=linkAttrs(sources[key]?.[2]||'');
+    return attrs?`<a ${attrs}>${label}</a>`:label;
+  });
+}
+function block(text){
+  if(text.startsWith('|')){
+    const [head,...rows]=text.split('\n').map(row=>row.slice(1).split('|'));
+    return '<table><thead><tr>'+head.map(t=>'<th scope="col">'+inline(t)+'</th>').join('')+
+      '</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((t,i)=>
+        `<td data-label="${esc(head[i])}">${inline(t)}</td>`).join('')+'</tr>').join('')+'</tbody></table>';
+  }
+  if(text.startsWith('> '))return '<blockquote>'+inline(text.slice(2))+'</blockquote>';
+  return '<p>'+inline(text)+'</p>';
+}
+function chapters(p){
+  const toc=p.toc?`<div class="toc" id="contents" tabindex="-1"><b>本文目录</b>${p.sections.map(([title],i)=>
+    `<button data-jump="part-${i}"><span>${pad(i+1)}</span>${esc(title)}</button>`).join('')}</div>`:'';
+  return toc+p.sections.map(([title,...texts],i)=>
+    `<h2 id="part-${i}" tabindex="-1">${esc(title)}</h2>`+texts.map(block).join('')+
+    (p.toc?'<button class="up" data-jump="contents">返回目录 ↑</button>':'')).join('');
+}
 function resource(key){
   const [title,note,link]=sources[key];
-  if(!/^https?:\/\//.test(link))return '';
-  return `<a class="source" href="${esc(link)}" target="_blank" rel="noopener noreferrer"><span><b>${esc(title)}</b><small>${esc(note)}</small></span>${icon('ArrowUpRight')}</a>`;
+  const attrs=linkAttrs(link);
+  if(!attrs)return '';
+  return `<a class="source" ${attrs}><span><b>${esc(title)}</b><small>${esc(note)}</small></span>${icon('ArrowUpRight')}</a>`;
 }
 function article(p){
   return `<article class="reader"><a class="back" href="#home">${icon('ArrowLeft')} 返回首页</a>
     ${meta(p)}<h1>${esc(p.title)}</h1><p class="intro">${esc(p.summary)}</p>
     <div class="commands">${bookmark(p)}<button id="share">${icon('Link')} 复制链接</button></div>
-    ${p.sections.map(([title,...texts])=>`<h2>${esc(title)}</h2>`+texts.map(t=>'<p>'+esc(t)+'</p>').join('')).join('')}
+    ${chapters(p)}
     ${p.refs.length?'<h2>原文与参考资料</h2>'+p.refs.map(resource).join(''):''}
     <h2>继续阅读</h2>${all.filter(e=>e!==p).sort((a,b)=>Number(b.category===p.category)-Number(a.category===p.category)).slice(0,2).map(item).join('')}
   </article>`;
@@ -120,6 +150,11 @@ document.addEventListener('click',async e=>{
   const b=e.target.closest('button');
   if(!b)return;
   const d=b.dataset;
+  if(d.jump){
+    const target=document.getElementById(d.jump);
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start'});
+  }
   if(d.tag!=null){category=categories[+d.tag];$('#listing').innerHTML=listing();}
   if(d.step){index=(index+Number(d.step)+picks.length)%picks.length;$('.hero').outerHTML=hero();}
   if(d.save){

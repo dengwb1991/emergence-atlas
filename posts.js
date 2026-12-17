@@ -7,6 +7,31 @@ const site = {
 
 // 资源可以被多篇文章通过键名引用。
 const sources = {
+  wx1: ["一个人顶 20 人工程师团队？", "光复之路 · 微信文章", "https://mp.weixin.qq.com/s/a62TEnabKjcKzcecSAq5WQ"],
+  wx2: ["Grok 一姐教你如何月提交 3000 个 PR", "量子位 · 微信文章", "https://mp.weixin.qq.com/s/DKdyv95tbi2WzzpomBCHQg"],
+  wx3: ["Cursor 女工程师开源了自己的 AI 编程工作流", "数字芒果派 · 微信文章", "https://mp.weixin.qq.com/s/xupHqLKvYNYEOcbADzYf_A"],
+  engineering: ["Coding is Dead, Long Live Engineering", "Lauren Tan · X", "https://x.com/poteto/status/2014823103239749881"],
+  part1: ["The Complete Guide to pstack Pt. 1", "Lauren Tan · X", "https://x.com/poteto/status/2094457600259842065"],
+  part2: ["The Complete Guide to pstack Pt. 2", "Lauren Tan · X", "https://x.com/poteto/status/2097732320606507506"],
+  correctPost: ["Correct Skill", "Lauren Tan · X", "https://x.com/poteto/status/2106542593656111276"],
+  talkPost: ["All Code Is Slop · 演讲分享", "Lauren Tan · X", "https://x.com/poteto/status/2121673563489140863"],
+  launch: ["pstack 开源声明", "Lauren Tan · LinkedIn", "https://www.linkedin.com/posts/laurenelizabethtan_cursor-pstack-the-skills-behind-9000-activity-7465439429042737152-OznD"],
+  ledger: ["Lauren Tan 资料索引", "poteto.fyi · 第三方资料站", "https://poteto.fyi/en/sources/"],
+  market: ["pstack 插件页", "Cursor · 插件市场", "https://cursor.com/marketplace/cursor/pstack"],
+  video: ["All Code Is Slop · 完整演讲", "AI Engineer · YouTube", "https://www.youtube.com/watch?v=O_zcc6Xl12g"],
+  transcript: ["英文逐字稿 · Markdown", "AI Engineer · 大会实录", "https://ai.engineer/api/code/reading-download/transcripts/lauren-tan.md"],
+  deck: ["下载演讲截图版 PPTX", "50 页 · 根据 BT Bytes 画面整理", "downloads/All-Code-Is-Slop.pptx"],
+  offline: ["下载离线幻灯片与英文讲稿", "BT Bytes · ZIP 内含 HTML", "downloads/All-Code-Is-Slop-offline.zip"],
+  t631: ["米其林厨房", "访谈定位 · 10:31", "https://www.youtube.com/watch?v=MN9dGgmLyso&t=631s"],
+  t1975: ["规模化交付", "访谈定位 · 32:55", "https://www.youtube.com/watch?v=MN9dGgmLyso&t=1975s"],
+  t2410: ["Grok Bot 与 Cursor", "访谈定位 · 40:10", "https://www.youtube.com/watch?v=MN9dGgmLyso&t=2410s"],
+  t3568: ["从对话提取经验", "访谈定位 · 59:28", "https://www.youtube.com/watch?v=MN9dGgmLyso&t=3568s"],
+  g2: ["Poteto Mode", "pstack 指南 · 第 2 章", "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/02-poteto-mode.md"],
+  g3: ["Understand", "pstack 指南 · 第 3 章", "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/03-understand.md"],
+  g4: ["Design", "pstack 指南 · 第 4 章", "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/04-design.md"],
+  g5: ["Build And Clean", "pstack 指南 · 第 5 章", "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/05-build-and-clean.md"],
+  g7: ["Overnight", "pstack 指南 · 第 7 章", "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/07-overnight.md"],
+  g8: ["Principles", "pstack 指南 · 第 8 章", "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/08-principles.md"],
   correct: ["/correct", "pstack · 把重复纠错写进代码库", "https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/correct/SKILL.md"],
   behavior: ["Test Behavior, Not Implementation", "pstack · 检验测试是否有效", "https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/principle-test-behavior-not-implementation/SKILL.md"],
   recall: ["/recall", "pstack · 从历史记录恢复工作上下文", "https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/recall/SKILL.md"],
@@ -24,16 +49,19 @@ const sources = {
 const posts = [
   {
     id:"lauren-tan", date:"2026-12-17", category:"AI 编程", art:"knot", color:"#e1eaff",
-    title:"AI 又犯同一个错，试试 Lauren Tan 的办法",
-    summary:"用本站手机菜单的一次故障，读懂 pstack 的纠错方法。文末附三份值得收藏的源码和一段可以直接用的提示词。",
-    refs:["correct","behavior","recall","talk","slides","interview"],
+    title:"读懂 Lauren Tan，AI 编程如何规模化？",
+    summary:"从三篇微信文章追到访谈、演讲和 pstack 源码。附十个时间节点、50 页幻灯片和本站实测。",
+    toc:true, refs:[],
     sections:[
-      ["点图标和点按钮，竟然有区别","搭这个博客时，手机导航出过一个小故障。点右上角的菜单图标，导航刚展开就收了回去。要是只检查页面上有没有“文章归档”这几个字，测试甚至可能通过。链接一直在页面里，读者却点不到它。","重读 Lauren Tan 的演讲《All Code Is Slop (Except Mine)》，我最想留下一个问题。下次有人把同样的错误写回来，谁会先发现？如果答案还是读者，那这次修复就少做了一步。"],
-      ["她会先动哪一层代码？","Lauren 在演讲里举了一个 React 的例子。团队把 useEffect 的使用范围限制在部分框架代码里，给业务层提供更明确的接口，再用检查拦住绕过接口的写法。这个决定有具体的项目背景。直接把“禁用 useEffect”搬到另一个仓库，可能连合理用法也一起禁掉。","pstack 的 /correct 把选择顺序写得更具体。同类错误出现两次，就值得归在一起看。先考虑能不能收掉容易走错的入口。仍有多种合法用法，就看类型能否排除非法组合。再往后，可以加一条能指出正确替代方案的静态检查，或用测试守住用户看得到的行为。需要人权衡取舍的部分，留在文档里。"],
-      ["回到这个菜单，为什么会自己关上？","下面是本站的例子。菜单按钮里有一张图标。点击图标时，按钮先展开导航，顺手把原来的三条横线换成关闭图标。接着，同一次点击传到了页面外层，外层负责在用户点到菜单以外时收起导航。","麻烦在于，原来的图标已经被替换了。外层再从点击目标往上找按钮，找到的是一个已经脱离页面的节点。于是，明明点在按钮里面，却被当成点在外面。","修复时，外层改用事件分发时确定的路径 event.composedPath()，检查路径里有没有菜单按钮。图标换了，点击发生时经过的按钮仍然在那条路径里。"],
-      ["让同一条测试跑两遍","我在 390 像素宽的 Chromium 窗口里做了对照。先临时换回旧的判断，点击按钮中央的图标，导航不可见。然后恢复修复，点击同一个位置，导航保持展开，继续点击“文章归档”也能进入列表。","这次验证只在本地运行。要把它留作长期的回归测试，我会写下三个动作。先点中图标，确认导航可见，再进入归档。至于内部用哪个函数判断，测试无需关心。将来如果把图标换成图片，点击位置仍然应该有效。","这里有两个值得反复问的问题。把旧错误放回来，测试会失败吗？如果只换内部实现，读者的操作结果没变，测试还能通过吗？这正是 pstack 那份测试原则里最实用的部分。"],
-      ["值得收藏的三份源码","只存一个链接，我会选 /correct。下次代码审查里又出现一句“这个问题上次说过”，翻到它的 Fix and prove 一节，要求新增的检查在真实旧错误上失败一次。","写测试前，读 Test Behavior, Not Implementation。先用普通用户能理解的话写下预期，再决定要断言什么。","隔了一周重新接手任务时，读 /recall。它提醒你把当时的聊天记录和后来实际合入、撤回的改动放在一起看。聊天里说“准备修”，不能证明线上已经修好。文末前三个链接都固定到了这次阅读的代码版本。"],
-      ["下次纠错时，可以直接这样问","“先从当前任务和相关提交里找出这类错误的具体例子。解释哪一步让它有机会发生，能否通过改接口消除这个入口。如果需要测试，请用用户能观察到的结果写验收条件。在隔离环境里，用同一条检查分别验证旧行为和修复后的行为。给我看两次的实际结果，标出没有验证的部分。”","这段话是我根据上述材料整理的。哪怕只保留最后一句，下次看到助手回复“已修复”，你也有办法判断它究竟验证了什么。"]
+      ["三篇微信文章，三种一手材料", "一个人能抵二十名工程师吗？三篇中文报道把我带到同一个人面前。Lauren Tan 在 X 上叫 @poteto。沿着她的访谈、演讲和代码读下去，我更想知道一件事：当一个人交出去的任务多到自己看不过来，凭什么相信交回来的结果？", "如果只留十七分钟，我会先看大会演讲。如果明天就要改项目，我会直接打开 /correct。如果团队已有可靠的自动化验收，再去听 Matt Pocock 问她怎样同时推进多个项目。", "|微信文章|直接出处|能查清什么\n|[光复之路 · 50+ Bot 军团](wx1)|[Matt Pocock 完整访谈](interview)|如何分配工作，何时需要人做决定\n|[量子位 · 月交付 3,000 个 PR](wx2)|[大会演讲与实录](talk)|个人与团队的统计口径，以及工程约束\n|[数字芒果派 · pstack 工作流](wx3)|[插件源码](code)|每个 Skill 实际要求助手做什么", "第一篇提到的“一个人顶 20 人”和附带的提示词包，我没有在一手资料中找到等效人力测算或作者发布的同版配置。第三篇综合了项目文档和多篇帖子，仓库能用来核对实现，无法单独还原文章中的所有说法。"],
+      ["演讲、PPT 和离线讲稿", "Lauren 在 2026 年 11 月 11 日的 AI Engineer CODE 主舞台讲了 All Code Is Slop (Except Mine)。[完整视频约 17 分 31 秒](video)。想看她怎样解释一个具体决定，可以在[逐页讲解](slides)里找到画面，再点时间戳回到原声。", "[下载 50 页 PPTX](deck)　·　[下载离线幻灯片和英文讲稿（ZIP）](offline)", "PPTX 包含开场和 49 张幻灯片，画面来自 BT Bytes 整理的演讲录像截图，文字不可单独编辑。离线包解压后用浏览器打开 HTML，可对照画面、整理稿和带时间戳的英文转录。暂未找到讲者发布的可编辑源文件，也未查到访谈或 pstack 项目另有独立课件。", "[大会官方英文逐字稿](transcript)　·　[Lauren 的演讲分享](talkPost)　·　[大会阅读版](talk)"],
+      ["从一月到十一月的十个节点", "下面按 2026 年的公开记录排列。Git 采用提交者日期，X 和 LinkedIn 按 UTC 日期记录，YouTube 采用发布页日期，大会采用现场日期。它们与中文报道的发布时间各有区别。", "|日期|资料|回看时的问题\n|01.23|[Coding is Dead, Long Live Engineering](engineering)|当写代码的成本下降，工程师还要负责什么？\n|05.23|[pstack 首次提交](first)|最早进入公开仓库的文件有哪些？\n|05.25|[How I Use Cursor](how)|个人习惯如何组织成工作流？\n|05.27|[LinkedIn 开源声明](launch)|团队一周使用约一万次，统计的究竟是什么？\n|08.31|[pstack 指南上篇](part1)|任务从哪里进入？\n|09.09|[pstack 指南下篇](part2)|如何把工作流用到项目中？\n|09.21|[单月 2,500 个 PR 的分享](release)|十月访谈在追问哪次实践？\n|10.02|[Matt Pocock 访谈](interview)|哪些工作值得并行？\n|10.04|[Correct Skill](correctPost)|同一条审查意见出现两次后怎么办？\n|11.11|[All Code Is Slop (Except Mine)](talk)|怎样用工程约束支撑交付？", "开源声明里的约一万次，指工程团队一周内使用这些技能的次数。它与十月的团队 PR 数没有换算关系。要继续追访谈和原帖，可以从[第三方出处索引](ledger)找线索，再回到作者自己的记录。"],
+      ["先看交付数字背后的条件", "九月和十一月的两次分享都用了“上个月”。把两个时间点拆开，数字就容易理解多了。", "|数据|统计对象|解读边界\n|2,500|九月分享中她个人的上月 PR|和十一月演讲覆盖不同月份\n|3,000|十一月演讲中她个人的上月 PR|个人是团队的一部分\n|11,000|同一场演讲中 Grok Bot 团队的上月 PR|不能再加上个人的 3,000\n|约 0.5%|团队报告的相对回滚率|没有计算通过后续补丁解决的所有缺陷\n|约六个月|她自述达到这一交付规模所花的准备时间|涵盖对开发环境和验证能力的投入", "同一次搜索改版，可以合成一个 PR，也可以按索引、界面和测试拆成三个。用户得到的功能没变。要判断自己的团队是否真的变快，我会选相近的需求，另外记录从确认需求到上线的时间、人工复核用时和上线后一周的返工次数。"],
+      ["如何让代码值得信任", "Lauren 在演讲里举了一个 React 的例子。团队把 useEffect 的使用范围限制在部分框架代码里，给业务层提供更明确的接口，再用检查拦住绕过接口的写法。这个决定有具体的项目背景。直接把“禁用 useEffect”搬到另一个仓库，可能连合理用法也一起禁掉。", "pstack 的 /correct 把选择顺序写得更具体。同类错误出现两次，就值得归在一起看。先考虑能不能收掉容易走错的入口。仍有多种合法用法，就看类型能否排除非法组合。再往后，可以加一条能指出正确替代方案的静态检查，或用测试守住用户看得到的行为。需要人权衡取舍的部分，留在文档里。", "|常见问题|可执行的改法|验收证据\n|频繁误用 API|收窄入口，隐藏内部实现|旧调用无法通过构建\n|重复违反编码规范|写 Lint 规则，附正确用法|违规样例失败，合法样例通过\n|跳过 AGENTS.md 的要求|把可判定条件接入持续集成|缺少必要文件时检查会阻止合并\n|边界输入触发错误|用属性测试或模糊测试探索输入|保存可重放的最小失败样例\n|页面能打开却无法操作|用浏览器走完真实交互|点击后出现预期页面或状态\n|人工审查排队|把机械检查交给工具|人集中复核权限、数据和产品取舍", "表中最后一列是我给自己项目设计的验收方式。写规则也有成本。一次性的偏好可以留在讨论里；同类错误反复出现、有清楚的失败条件，再把它做成检查，收益更容易看出来。"],
+      ["pstack 的七个阅读入口", "[官方源码](code)　·　[完整使用手册](guide)　·　[Cursor 插件市场](market)", "读插件仓库时，我会带着一个任务走一遍。假设要给博客加离线阅读，读者出门前存下文章，在地铁里切到飞行模式，重新打开后还能看到什么？下面右栏是我据此设计的练习。", "|指南章节|要解决的问题|离线阅读练习\n|[Poteto Mode](g2)|按目标选择工作流|分清调研、修复还是新功能\n|[Understand](g3)|理解陌生代码|找出正文、图片和链接来自哪里\n|[Design](g4)|让需求可验收|决定图片缺失时能否算保存成功\n|[Build and Clean](g5)|控制改动范围|先实现单篇保存，再清理重复路径\n|[Verify and Ship](verify)|验证实际结果|断网并重新打开，排除页面仍在内存的情况\n|[Overnight](g7)|安排长时任务|在隔离环境运行，写清停止条件和决策记录\n|[Principles](g8)|检查工程取舍|谁负责缓存状态？数据只有一个可信来源吗？", "其中最容易读反的是 Overnight。指南先要求你亲自做过或观察过同类工作，知道好结果长什么样。再给助手同样的日志、工具和验证条件。假如连“保存成功”都没定清楚，让任务跑一夜，早上仍然得逐篇检查。"],
+      ["多 Agent 如何分工", "访谈里最值得反复听的，是从厨房比喻过渡到实际工作安排的那半小时。听的时候不妨把“该开多少个助手”换成“哪个助手在等谁的决定”。", "|跳转|访谈主题|值得记下的问题\n|[10:31](t631)|米其林厨房|谁决定一道菜能否端上桌？\n|[32:55](t1975)|规模化交付|哪些等待来自人，哪些来自工具？\n|[40:10](t2410)|Grok Bot 与 Cursor|反馈如何变成能交给助手的任务？\n|[59:28](t3568)|从历史对话提炼经验|哪些重复纠正可以写成 Skill 或 Lint？", "把这套思路套回离线阅读，我会让人先确定验收边界。协调助手把任务拆成三份，执行助手实现缓存，独立验证助手准备断网和存储空间不足的用例，后台助手整理历史反馈，找出最常见的失败场景。这是我的分工示例，不能据此还原 Lauren 当时实际运行的 Bot 数量。", "两个约束比并发数更重要。其一，同一个缓存模块只指定一个写入负责人，避免两份实现最后互相覆盖。其二，验证助手先看需求和失败样例，独立写出预期。让它直接照着实现猜需求，很容易连实现里的误解也一起接受。"],
+      ["本站实测：手机导航为什么会自己收起", "搭这个博客时，手机导航出过一个小故障。点右上角的菜单图标，导航刚展开就收了回去。要是只检查页面上有没有“文章归档”这几个字，测试甚至可能通过。链接一直在页面里，读者却点不到它。", "下面是本站的例子。菜单按钮里有一张图标。点击图标时，按钮先展开导航，顺手把原来的三条横线换成关闭图标。接着，同一次点击传到了页面外层，外层负责在用户点到菜单以外时收起导航。", "麻烦在于，原来的图标已经被替换了。外层再从点击目标往上找按钮，找到的是一个已经脱离页面的节点。于是，明明点在按钮里面，却被当成点在外面。", "修复时，外层改用事件分发时确定的路径 event.composedPath()，检查路径里有没有菜单按钮。图标换了，点击发生时经过的按钮仍然在那条路径里。", "我在 390 像素宽的 Chromium 窗口里做了对照。先临时换回旧的判断，点击按钮中央的图标，导航不可见。然后恢复修复，点击同一个位置，导航保持展开，继续点击“文章归档”也能进入列表。", "这次验证只在本地运行。要把它留作长期的回归测试，我会写下三个动作。先点中图标，确认导航可见，再进入归档。至于内部用哪个函数判断，测试无需关心。将来如果把图标换成图片，点击位置仍然应该有效。", "这里有两个值得反复问的问题。把旧错误放回来，测试会失败吗？如果只换内部实现，读者的操作结果没变，测试还能通过吗？这正是 pstack 那份测试原则里最实用的部分。"],
+      ["三份源码和一段可复用的提问", "我会优先收藏下面三份文件。链接固定到了阅读时的提交版本，方便日后和最新版比较。", "[一、/correct](correct)　当审查里又出现“上次已经说过”，读 Fix and prove 这一节。挑一条真实的旧错误，证明新加的检查能抓住它。", "[二、Test Behavior, Not Implementation](behavior)　先用读者能听懂的话写下预期。比如“点开菜单后，能进入文章归档”，给未来更换图标或重写菜单留出空间。", "[三、/recall](recall)　隔了一周重新接手任务时，把聊天里做过的决定和后来实际合入、撤回的改动放在一起核对。有人说过“准备修”，不代表线上已经修好。", "下面这段是我按上述方法整理的提问，可以交给 Codex 或其他编程助手。", "> 先从当前任务和相关提交里找出这类错误的具体例子。解释哪一步让它有机会发生，能否通过改接口消除这个入口。如果需要测试，请用用户能观察到的结果写验收条件。在隔离环境里，用同一条检查分别验证旧行为和修复后的行为。给我看两次的实际结果，标出没有验证的部分。", "如果要把这套做法带回团队，我会按这个顺序试。先找一条重复出现的审查意见，让自动检查能发现它。再把处理过程写成队友也能复用的 Skill。最后挑两项互不依赖的工作并行跑，比较人工复核时间和返工次数。第一步没有稳定的验收标准，第三步省下的时间，很容易又花在逐条复查上。"]
     ]
   },
   {
