@@ -2,11 +2,14 @@
 const site = {
   name: "涌现图谱", englishName: "Emergence Atlas",
   intro: "这里是我的 AI 阅读笔记。主要收集技术演讲、开源工具和工程实践，记录哪些观点有原始证据，哪些方法值得自己试一试。",
-  featured: ["trust", "pstack", "agents"]
+  featured: ["lauren-tan", "trust", "pstack"]
 };
 
 // 资源可以被多篇文章通过键名引用。
 const sources = {
+  correct: ["/correct", "pstack · 把重复纠错写进代码库", "https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/correct/SKILL.md"],
+  behavior: ["Test Behavior, Not Implementation", "pstack · 检验测试是否有效", "https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/principle-test-behavior-not-implementation/SKILL.md"],
+  recall: ["/recall", "pstack · 从历史记录恢复工作上下文", "https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/recall/SKILL.md"],
   talk: ["All Code Is Slop (Except Mine)", "AI Engineer · 大会原文与实录", "https://ai.engineer/code/2026/talks/lauren-tan"],
   slides: ["演讲幻灯片与逐页讲解", "BT Bytes · 第三方整理", "https://shared.btbytes.com/2026/all-code-is-slop-except-mine.html"],
   code: ["pstack", "Cursor · GitHub 官方仓库", "https://github.com/cursor/plugins/tree/main/pstack"],
@@ -19,6 +22,20 @@ const sources = {
 };
 
 const posts = [
+  {
+    id:"lauren-tan", date:"2026-12-17", category:"AI 编程", art:"knot", color:"#e1eaff",
+    title:"AI 又犯同一个错，试试 Lauren Tan 的办法",
+    summary:"用本站手机菜单的一次故障，读懂 pstack 的纠错方法。文末附三份值得收藏的源码和一段可以直接用的提示词。",
+    refs:["correct","behavior","recall","talk","slides","interview"],
+    sections:[
+      ["点图标和点按钮，竟然有区别","搭这个博客时，手机导航出过一个小故障。点右上角的菜单图标，导航刚展开就收了回去。要是只检查页面上有没有“文章归档”这几个字，测试甚至可能通过。链接一直在页面里，读者却点不到它。","重读 Lauren Tan 的演讲《All Code Is Slop (Except Mine)》，我最想留下一个问题。下次有人把同样的错误写回来，谁会先发现？如果答案还是读者，那这次修复就少做了一步。"],
+      ["她会先动哪一层代码？","Lauren 在演讲里举了一个 React 的例子。团队把 useEffect 的使用范围限制在部分框架代码里，给业务层提供更明确的接口，再用检查拦住绕过接口的写法。这个决定有具体的项目背景。直接把“禁用 useEffect”搬到另一个仓库，可能连合理用法也一起禁掉。","pstack 的 /correct 把选择顺序写得更具体。同类错误出现两次，就值得归在一起看。先考虑能不能收掉容易走错的入口。仍有多种合法用法，就看类型能否排除非法组合。再往后，可以加一条能指出正确替代方案的静态检查，或用测试守住用户看得到的行为。需要人权衡取舍的部分，留在文档里。"],
+      ["回到这个菜单，为什么会自己关上？","下面是本站的例子。菜单按钮里有一张图标。点击图标时，按钮先展开导航，顺手把原来的三条横线换成关闭图标。接着，同一次点击传到了页面外层，外层负责在用户点到菜单以外时收起导航。","麻烦在于，原来的图标已经被替换了。外层再从点击目标往上找按钮，找到的是一个已经脱离页面的节点。于是，明明点在按钮里面，却被当成点在外面。","修复时，外层改用事件分发时确定的路径 event.composedPath()，检查路径里有没有菜单按钮。图标换了，点击发生时经过的按钮仍然在那条路径里。"],
+      ["让同一条测试跑两遍","我在 390 像素宽的 Chromium 窗口里做了对照。先临时换回旧的判断，点击按钮中央的图标，导航不可见。然后恢复修复，点击同一个位置，导航保持展开，继续点击“文章归档”也能进入列表。","这次验证只在本地运行。要把它留作长期的回归测试，我会写下三个动作。先点中图标，确认导航可见，再进入归档。至于内部用哪个函数判断，测试无需关心。将来如果把图标换成图片，点击位置仍然应该有效。","这里有两个值得反复问的问题。把旧错误放回来，测试会失败吗？如果只换内部实现，读者的操作结果没变，测试还能通过吗？这正是 pstack 那份测试原则里最实用的部分。"],
+      ["值得收藏的三份源码","只存一个链接，我会选 /correct。下次代码审查里又出现一句“这个问题上次说过”，翻到它的 Fix and prove 一节，要求新增的检查在真实旧错误上失败一次。","写测试前，读 Test Behavior, Not Implementation。先用普通用户能理解的话写下预期，再决定要断言什么。","隔了一周重新接手任务时，读 /recall。它提醒你把当时的聊天记录和后来实际合入、撤回的改动放在一起看。聊天里说“准备修”，不能证明线上已经修好。文末前三个链接都固定到了这次阅读的代码版本。"],
+      ["下次纠错时，可以直接这样问","“先从当前任务和相关提交里找出这类错误的具体例子。解释哪一步让它有机会发生，能否通过改接口消除这个入口。如果需要测试，请用用户能观察到的结果写验收条件。在隔离环境里，用同一条检查分别验证旧行为和修复后的行为。给我看两次的实际结果，标出没有验证的部分。”","这段话是我根据上述材料整理的。哪怕只保留最后一句，下次看到助手回复“已修复”，你也有办法判断它究竟验证了什么。"]
+    ]
+  },
   {
     id:"pstack", date:"2026-12-17", category:"开源工具", art:"blocks", color:"#ffdec1",
     title:"拆解 pstack：如何把工程经验写成 Skill",
